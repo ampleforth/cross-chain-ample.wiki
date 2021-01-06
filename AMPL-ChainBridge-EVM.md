@@ -16,6 +16,9 @@ Chain-Bridge realyers listen to event logs on the one chain and report it to the
 
 ## AMPL-ChainBridge
 
--> Updated diagrams
--> control flow
--> 3 way tarsfer
+We use chain-bridge's GenericHandler to propagate information of AMPL transfers and rebases across multiple chains.
+
+### AMPL Rebase
+
+### AMPL Transfer
+
