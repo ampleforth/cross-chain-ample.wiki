@@ -9,7 +9,7 @@ Token transfers through bridges work by locking up assets on one block-chain and
 The [AMPL](http://ampleforth.org/) is a rebasing crypto currency that confirms to the ERC-20 interface deployed on the ethereum v1.0 blockchain. AMPL adjusts its total supply proportionally based on supply and demand, through a daily rebase operation. User's AMPL balances can change up or down at any given day. 
 AMPLs are non-dilutive, any user's AMPL share or the ratio of the user's AMPL balance to the total supply of AMPL will be constant regardless of rebasing. 
 
-## AMPL bridge design
+## AMPL Bridge Design
 
 ### Spec
 * User should be able to lock up X AMPLs on ethereum and X xc-amples minted to a specified wallet on the other chain
