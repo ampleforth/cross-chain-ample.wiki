@@ -1,1 +1,0 @@
-* [AMPL Bridge Primer](https://github.com/ampleforth/ampl-bridge-solidity/wiki/Ample-Bridge-Primer)
