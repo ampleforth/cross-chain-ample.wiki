@@ -2,7 +2,7 @@
 
 Bridges transfer data from one block-chain to another. 
 
-Token transfers through bridges work by locking up assets on one block-chain and minting equivalent number of assets on a different chain. eg) BTC is locked up in the REN's BTC wallet on the bitcoin block-chain, then renBTC erc20 tokens are issued on ethereum. When they are transferred back, the erc20 tokens are burnt on ethereum and BTC is released to the user wallet on the bitcoin block-chain.
+Token transfers through bridges work by locking up assets on one block-chain and minting equivalent number of assets on a different chain. eg) BTC is locked up in the REN's BTC wallet on the bitcoin block-chain, then renBTC ERC-20 tokens are issued on ethereum. When they are transferred back, the ERC-20 tokens are burnt on ethereum and BTC is released to the user wallet on the bitcoin block-chain.
 
 ## Ampleforth
 
