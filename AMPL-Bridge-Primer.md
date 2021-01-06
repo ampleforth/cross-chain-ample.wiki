@@ -4,6 +4,8 @@ Bridges transfer data from one block-chain to another.
 
 Token transfers through bridges work by locking up assets on one block-chain and minting equivalent number of assets on a different chain. eg) BTC is locked up in the REN's BTC wallet on the bitcoin block-chain, then renBTC ERC-20 tokens are issued on ethereum. When they are transferred back, the ERC-20 tokens are burnt on ethereum and BTC is released to the user wallet on the bitcoin block-chain.
 
+<img src="https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/generic-bridge-transfer-arch.png?token=ABPZMDUSRIHJBZJGMVSF7WK77ZOJO" height="400" />
+
 ## Ampleforth
 
 The [AMPL](http://ampleforth.org/) is a rebasing crypto currency that confirms to the ERC-20 interface deployed on the ethereum v1.0 blockchain. AMPL adjusts its total supply proportionally based on supply and demand, through a daily rebase operation. User's AMPL balances can change up or down at any given day. AMPLs are non-dilutive, any user's AMPL share or the ratio of the user's AMPL balance to the total supply of AMPL will be constant regardless of rebasing. 
