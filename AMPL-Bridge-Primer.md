@@ -90,6 +90,7 @@ mintAmt = 100/50000000 * 100000000 = 200 XCAmple
 
 Cross-Chain Ample is an almost identical version of the AMPL token and deployed on satellite chains chains. XC-Ample is owned by a XC-Controller contract, which maintains a authorized whitelist of bridges. Only these bridges have the ability to `mint`,`burn` and `rebase` the xc-ample tokens. 
 
+***
 
 ## Naming convetion
 
