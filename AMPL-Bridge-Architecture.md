@@ -1,8 +1,8 @@
 ## Full integration component contracts
 
-1) [Core Ampleforth protocol](https://github.com/ampleforth/uFragments) contracts deployed on the **base chain** (ethereum v1.0)
+1) [Core Ampleforth protocol](https://github.com/ampleforth/uFragments) contracts deployed on the **base chain** (ethereum v1.0) - EXTERNAL
 
-2) Bridge contracts deployed on the **base chain and every satellite chain**.
+2) 3rd party Bridge contracts deployed on the **base chain and every satellite chain**. - EXTERNAL
     * [Chain Bridge](https://github.com/ChainSafe/chainbridge-solidity)
     * Any BridgeY _(can be added)_
 
