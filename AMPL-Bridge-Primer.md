@@ -94,8 +94,8 @@ Cross-Chain Ample is an almost identical version of the AMPL token and deployed 
 
 ## Naming convetion
 
-**Base Chain:** Ethereum; chain where the core asset likes and AMPL tokens are locked/unlocked
-**Satellite Chain:** (tron, acala, near ..); chain where xc-ample tokens are mint/burnt
+* **Base Chain:** Ethereum; chain where the core asset likes and AMPL tokens are locked/unlocked
+* **Satellite Chain:** (tron, acala, near ..); chain where xc-ample tokens are mint/burnt
 
-**Source chain:** Chain where a xc-txn is initiated. (any chain ethereum, tron, acala ...)
-**Target chain:** Chain where a xc-txn is finalized. (any chain ethereum, tron, acala ...)
+* **Source chain:** Chain where a xc-txn is initiated. (any chain ethereum, tron, acala ...)
+* **Target chain:** Chain where a xc-txn is finalized. (any chain ethereum, tron, acala ...)
