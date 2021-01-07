@@ -24,5 +24,5 @@ We use chain-bridge's GenericHandler to propagate information of AMPL transfers 
 
 ### AMPL Transfer
 
-![ampl-chain-bridge-transfer-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-chain-bridge-transfer-arch.png?token=ABPZMDTN5J7HEUVPLYN5EUTAACUA6)
+![ampl-chain-bridge-transfer-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-chain-bridge-transfer-arch.png?token=ABPZMDT33UYDCX73DTH2JM3AACUE4)
 
