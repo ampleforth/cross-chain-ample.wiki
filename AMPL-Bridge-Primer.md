@@ -92,7 +92,7 @@ Cross-Chain Ample is an almost identical version of the AMPL token and deployed 
 
 ***
 
-## Naming convetion
+## Naming convention
 
 * **Base Chain:** Ethereum; chain where the core asset likes and AMPL tokens are locked/unlocked
 * **Satellite Chain:** (tron, acala, near ..); chain where xc-ample tokens are mint/burnt
