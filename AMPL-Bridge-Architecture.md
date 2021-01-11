@@ -1,20 +1,22 @@
 ## Full integration component contracts
 
+n-chains, m-bridges
+
 1) [Core Ampleforth protocol](https://github.com/ampleforth/uFragments) contracts deployed on the **base chain** (ethereum v1.0) - EXTERNAL
 
-2) 3rd party Bridge contracts deployed on the **base chain and every satellite chain**. - EXTERNAL
+2) 3rd party Bridge contracts deployed on the **base chain and every satellite chain** (n-1 instances). - EXTERNAL
     * [Chain Bridge](https://github.com/ChainSafe/chainbridge-solidity)
     * Any BridgeY _(can be added)_
 
-3) For every bridge, an instance of the AMPL-Bridge gateway contract is deployed on the **base chain**.
+3) For every bridge, an instance of the AMPL-Bridge gateway contract is deployed on the **base chain** (m instances).
    * [AMPLChainBridgeGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/bridge-gateways/chain-bridge/AMPLChainBridgeGateway.sol)
    * AMPLBridgeYGateway _(can be added)_
 
-4) For every bridge, an instance of the Bridge-XCAmple gateway contract is deployed **in every satellite chain**.
+4) For every bridge, an instance of the Bridge-XCAmple gateway contract is deployed **in every satellite chain** (m * n-1 instances).
    * [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/bridge-gateways/chain-bridge/ChainBridgeXCAmpleGateway.sol)
    * BridgeYXCAmpleGateway _(can be added)_
 
-5) XC-Ample and XC-Controoler contracts are deployed **in every satellite chain**.
+5) XC-Ample and XC-Controoler contracts are deployed **in every satellite chain** (n-1 instances).
    * [XCAmple](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/xc-ampleforth/XCAmple.sol)
    * [XCController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/xc-ampleforth/XCController.sol)
 
