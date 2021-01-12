@@ -9,15 +9,15 @@ n-chains, m-bridges
     * Any BridgeY _(can be added)_
 
 3) For every bridge, an instance of the AMPL-Bridge gateway contract is deployed on the **base chain** (m instances).
-   * [AMPLChainBridgeGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/bridge-gateways/chain-bridge/AMPLChainBridgeGateway.sol)
+   * [AMPLChainBridgeGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol)
    * AMPLBridgeYGateway _(can be added)_
 
 4) For every bridge, an instance of the Bridge-XCAmple gateway contract is deployed **in every satellite chain** (m * n-1 instances).
-   * [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/bridge-gateways/chain-bridge/ChainBridgeXCAmpleGateway.sol)
+   * [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/bridge-gateways/ChainBridgeXCAmpleGateway.sol)
    * BridgeYXCAmpleGateway _(can be added)_
 
 5) XC-Ample and XC-Controoler contracts are deployed **in every satellite chain** (n-1 instances).
    * [XCAmple](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/xc-ampleforth/XCAmple.sol)
-   * [XCController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/xc-ampleforth/XCController.sol)
+   * [XCController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCController.sol)
 
 ![ampl-bridge-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-bridge.png?token=ABPZMDR33TVTTVZV4DXETALAACR6W)
