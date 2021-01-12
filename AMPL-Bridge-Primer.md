@@ -13,7 +13,7 @@ eg) BTC is locked up on the base chain and renBTC ERC-20 tokens are minted on th
 
 ## Ampleforth
 
-The [AMPL](http://ampleforth.org/) is a rebasing crypto currency that confirms to the ERC-20 interface deployed on the base chain (ethereum v1.0). AMPL adjusts its total supply proportionally based on supply and demand, through a daily rebase operation. User's AMPL balances can change up or down at any given day. AMPLs are non-dilutive, any user's AMPL share or the ratio of the user's AMPL balance to the total supply of AMPL will be constant regardless of rebasing. 
+The [AMPL](http://ampleforth.org/) is a rebasing crypto currency that conforms to the ERC-20 interface deployed on the base chain (ethereum v1.0). AMPL adjusts its total supply proportionally based on supply and demand, through a daily rebase operation. User's AMPL balances can change up or down at any given day. AMPLs are non-dilutive, any user's AMPL share or the ratio of the user's AMPL balance to the total supply of AMPL will be constant regardless of rebasing. 
 
 ***
 
