@@ -4,6 +4,7 @@
 
 * [Introduction to Chain bridge](https://www.notion.so/Introduction-to-ChainBridge-f1b783317e464f61909c743e1e934e99)
 * [Chain bridge solidity](https://www.notion.so/ChainBridge-Solidity-ad0b0e53e5204e7c8e5e850cbd40392b)
+* [Chainsafe relayer](https://github.com/ChainSafe/ChainBridge)
 * [Steps to run Chain bridge relayer](https://www.notion.so/Step-by-Step-Usage-Guide-ethereum-62fc70f1c39e45a48f9079d6b027d4ca)
 
 ### Architecture
