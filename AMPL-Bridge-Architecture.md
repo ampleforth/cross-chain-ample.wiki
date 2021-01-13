@@ -18,6 +18,6 @@ n-chains, m-bridges
 
 5) XC-Ample and XC-Controoler contracts are deployed **in every satellite chain** (n-1 instances).
    * [XCAmple](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmple.sol)
-   * [XCController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCController.sol)
+   * [XCAmpleController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmpleController.sol)
 
 ![ampl-bridge-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-bridge.png?token=ABPZMDR33TVTTVZV4DXETALAACR6W)
