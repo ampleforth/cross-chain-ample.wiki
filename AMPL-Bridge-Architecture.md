@@ -16,7 +16,7 @@ n-chains, m-bridges
    * [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/bridge-gateways/ChainBridgeXCAmpleGateway.sol)
    * BridgeYXCAmpleGateway _(can be added)_
 
-5) XC-Ample and XC-Controoler contracts are deployed **in every satellite chain** (n-1 instances).
+5) XC-Ample and XC-Controller contracts are deployed **in every satellite chain** (n-1 instances).
    * [XCAmple](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmple.sol)
    * [XCAmpleController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmpleController.sol)
 
