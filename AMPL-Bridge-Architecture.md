@@ -20,4 +20,4 @@ n-chains, m-bridges
    * [XCAmple](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmple.sol)
    * [XCAmpleController](https://github.com/ampleforth/ampl-bridge-solidity/blob/master/contracts/satellite-chain/xc-ampleforth/XCAmpleController.sol)
 
-![ampl-bridge-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-bridge.png?token=ABPZMDR33TVTTVZV4DXETALAACR6W)
+<img src="https://github.com/ampleforth/ampl-bridge-solidity/blob/master/assets/ampl-bridge.png" height="700" />
