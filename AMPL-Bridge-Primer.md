@@ -4,7 +4,7 @@ Bridges transfer data from one blockchain to another. This can be used to transf
 
 Cross-chain token transfers are a type of cross-chain transaction. They work by locking up assets on the 'base' chain and minting equivalent number of assets on a 'satellite' chain. eg) The bitcoin blockchain is BTC's base chain. BTC is locked up in the REN's BTC wallet on the base chain, then renBTC ERC-20 tokens are minted on ethereum the satellite chain. When they are transferred back, the ERC-20 tokens are burnt on the satellite chain and BTC is released to the user wallet on the base chain.
 
-<img src="https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/generic-bridge-transfer-arch.png?token=ABPZMDUSRIHJBZJGMVSF7WK77ZOJO" height="400" />
+<img src="https://github.com/ampleforth/ampl-bridge-solidity/blob/master/assets/generic-bridge-arch.png" height="400" />
 
 Token transfers can also happen between 'satellite' chains, with a n-way bridge. 
 eg) BTC is locked up on the base chain and renBTC ERC-20 tokens are minted on the satellite chain (ethereum). Provided a 3 way bridge exists (between bitcoin, ethereum and tron), tokens can directly be transferred to another satellite chain without going back to the base chain. ie) Tokens are burnt in ethereum and minted in tron, and the ones locked on the base chain remain unaffected.
