@@ -11,7 +11,7 @@
 
 Chain-Bridge realyers listen to event logs on the one chain and report it to the other chain. Chain-Bridge implements custom ERC20, ERC721 handlers for token transfers, and a [GenericHandler](https://github.com/ChainSafe/chainbridge-spec/blob/master/ethereum.md#generic-handler) to transmit an arbitrary piece of data between chains.
 
-<img src="https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/generic-bridge-arch.png?token=ABPZMDSVZXV7ORMZL6YDCKK77ZOQO" height="400" />
+<img src="https://github.com/ampleforth/ampl-bridge-solidity/blob/master/assets/generic-bridge-arch.png" height="400" />
 
 ***
 
@@ -21,9 +21,9 @@ We use chain-bridge's GenericHandler to propagate information of AMPL transfers 
 
 ### AMPL Rebase
 
-![ampl-chain-bridge-rebase-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-chain-bridge-rebase-arch.png?token=ABPZMDTN5J7HEUVPLYN5EUTAACUA6)
+<img src="https://github.com/ampleforth/ampl-bridge-solidity/blob/master/assets/ampl-chain-bridge-rebase-arch.png" height="400" />
 
 ### AMPL Transfer
 
-![ampl-chain-bridge-transfer-arch](https://raw.githubusercontent.com/ampleforth/ampl-bridge-solidity/master/assets/ampl-chain-bridge-transfer-arch.png?token=ABPZMDT33UYDCX73DTH2JM3AACUE4)
+<img src="https://github.com/ampleforth/ampl-bridge-solidity/blob/master/assets/ampl-chain-bridge-transfer-arch.png" height="400" />
 
