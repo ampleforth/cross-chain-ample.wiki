@@ -166,7 +166,7 @@ yarn hardhat info:chain_bridge \
 # trigger rebase on main-chain
 yarn hardhat --network gethBaseChain testnet:rebase:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --rebase-perc 10.5
+  --rebase-perc 10
 
 # report rebase from base-chain to satellite-chains
 yarn hardhat --network gethBaseChain report_rebase:base_chain \
@@ -177,7 +177,7 @@ yarn hardhat --network gethBaseChain report_rebase:base_chain \
   --satellite-chain-network gethSatChain2 \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
-# execute rebase on satellite chains
+# wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat --network gethSatChain1 rebase:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
@@ -188,13 +188,21 @@ yarn hardhat --network gethSatChain2 rebase:satellite_chain \
 yarn hardhat --network gethBaseChain xc_transfer \
   --target-chain-network gethSatChain1 \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 100
+
+# cross-chain transfer from satellite to satellite
+yarn hardhat --network gethSatChain1 xc_transfer \
+  --target-chain-network gethSatChain2 \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
 
 # cross-chain transfer from satellite to base
-yarn hardhat --network gethSatChain1 xc_transfer \
+yarn hardhat --network gethSatChain2 xc_transfer \
   --target-chain-network gethBaseChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
-
 ```
 
