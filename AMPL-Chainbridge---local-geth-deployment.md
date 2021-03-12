@@ -170,19 +170,14 @@ yarn hardhat --network gethBaseChain testnet:rebase:base_chain \
 
 # report rebase from base-chain to satellite-chains
 yarn hardhat --network gethBaseChain report_rebase:base_chain \
-  --satellite-chain-network gethSatChain1 \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE
-
-yarn hardhat --network gethBaseChain report_rebase:base_chain \
-  --satellite-chain-network gethSatChain2 \
+  --satellite-chain-networks [\"gethSatChain1\", \"gethSatChain2\"] \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
-yarn hardhat --network gethSatChain1 rebase:satellite_chain \
+yarn hardhat rebase:satellite_chain \
+  --networks [\"gethSatChain1\", \"gethSatChain2\"] \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
-yarn hardhat --network gethSatChain2 rebase:satellite_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # cross-chain transfer from base to satellite
 yarn hardhat --network gethBaseChain xc_transfer \
