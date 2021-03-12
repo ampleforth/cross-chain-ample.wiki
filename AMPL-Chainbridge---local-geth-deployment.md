@@ -50,7 +50,7 @@ yarn hardhat --network gethBaseChain deploy:chain_bridge:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 251 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\",\"0xce101c1b7029d06e332f920ae117dd65d8eba955\"]" \
-  --relayer-threshold 2 \
+  --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
 
@@ -59,7 +59,7 @@ yarn hardhat --network gethSatChain1 deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 252 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\",\"0xce101c1b7029d06e332f920ae117dd65d8eba955\"]" \
-  --relayer-threshold 2 \
+  --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
 
@@ -68,7 +68,7 @@ yarn hardhat --network gethSatChain2 deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 253 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\",\"0xce101c1b7029d06e332f920ae117dd65d8eba955\"]" \
-  --relayer-threshold 2 \
+  --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
 ```
@@ -76,11 +76,11 @@ yarn hardhat --network gethSatChain2 deploy:chain_bridge:satellite_chain \
 5) Generate the chain-bridge config file required to run relayers
 ```
 # the following command generates the chain-bridge config-1.json/config-2.json
-yarn hardhat deploy:chain_bridge:config_file \
+yarn hardhat config:chain_bridge \
   --networks "[\"gethBaseChain\",\"gethSatChain1\",\"gethSatChain2\"]" \
   --relayer-address "0x70c76fa963f2d6d06bb9c640ab843c96bd48c590"
 
-yarn hardhat deploy:chain_bridge:config_file \
+yarn hardhat config:chain_bridge \
   --networks "[\"gethBaseChain\",\"gethSatChain1\",\"gethSatChain2\"]" \
   --relayer-address "0xce101c1b7029d06e332f920ae117dd65d8eba955"
 
@@ -170,12 +170,12 @@ yarn hardhat --network gethBaseChain testnet:rebase:base_chain \
 
 # report rebase from base-chain to satellite-chains
 yarn hardhat --network gethBaseChain report_rebase:base_chain \
-  --satellite-chain-networks [\"gethSatChain1\", \"gethSatChain2\"] \
+  --satellite-chain-networks "[\"gethSatChain1\",\"gethSatChain2\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat rebase:satellite_chain \
-  --networks [\"gethSatChain1\", \"gethSatChain2\"] \
+  --networks "[\"gethSatChain1\",\"gethSatChain2\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
