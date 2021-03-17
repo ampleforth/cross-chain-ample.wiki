@@ -28,6 +28,13 @@ yarn hardhat \
   --token-symbol "BSC-CB-AMPL" \
   --base-chain-network rinkebyBaseChain
 
+yarn hardhat \
+  --network avaTestnetSatChain \
+  deploy:ampleforth_xc \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --token-name "Avalanche ChainBridge Ample" \
+  --token-symbol "AVA-CB-AMPL" \
+  --base-chain-network rinkebyBaseChain
 ```
 
 3) Deploy Chain bridge contracts and connections
@@ -57,6 +64,13 @@ yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
   --fee 0 \
   --expiry 1000
 
+yarn hardhat --network avaTestnetSatChain deploy:chain_bridge:satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --chain-id 252 \
+  --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
+  --relayer-threshold 1 \
+  --fee 0 \
+  --expiry 1000
 ```
 
 4. Generate the chain-bridge config file required to run relayers
