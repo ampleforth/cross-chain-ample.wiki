@@ -9,6 +9,11 @@ export PASSPHRASE=
 2) Deploy AMPL contracts
 
 ```
+# use existing deployment
+yarn hardhat --network rinkebyBaseChain deploy:use_deployed \
+  --ampleforth-deployment-yaml "https://raw.githubusercontent.com/ampleforth/uFragments-eth-integration/master/migrations/deployments/rinkeby-staging.yaml?token=ABPZMDWFRG2VQF4Y47CTA2DAMHWGW"
+
+# create new deployment
 yarn hardhat --network rinkebyBaseChain testnet:deploy:ampleforth \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
@@ -27,14 +32,6 @@ yarn hardhat \
   --token-name "BSC ChainBridge Ample" \
   --token-symbol "BSC-CB-AMPL" \
   --base-chain-network rinkebyBaseChain
-
-yarn hardhat \
-  --network avaTestnetSatChain \
-  deploy:ampleforth_xc \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --token-name "Avalanche ChainBridge Ample" \
-  --token-symbol "AVA-CB-AMPL" \
-  --base-chain-network rinkebyBaseChain
 ```
 
 3) Deploy Chain bridge contracts and connections
@@ -42,7 +39,7 @@ yarn hardhat \
 ```
 yarn hardhat --network rinkebyBaseChain deploy:chain_bridge:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 251 \
+  --chain-id 1 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
@@ -50,7 +47,7 @@ yarn hardhat --network rinkebyBaseChain deploy:chain_bridge:base_chain \
 
 yarn hardhat --network goerliSatChain deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 252 \
+  --chain-id 10 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
@@ -58,19 +55,12 @@ yarn hardhat --network goerliSatChain deploy:chain_bridge:satellite_chain \
 
 yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 252 \
+  --chain-id 11 \
   --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
 
-yarn hardhat --network avaTestnetSatChain deploy:chain_bridge:satellite_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 252 \
-  --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
-  --relayer-threshold 1 \
-  --fee 0 \
-  --expiry 1000
 ```
 
 4. Generate the chain-bridge config file required to run relayers
