@@ -40,7 +40,7 @@ yarn hardhat \
 yarn hardhat --network rinkebyBaseChain deploy:chain_bridge:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 1 \
-  --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
+  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
@@ -48,7 +48,7 @@ yarn hardhat --network rinkebyBaseChain deploy:chain_bridge:base_chain \
 yarn hardhat --network goerliSatChain deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 10 \
-  --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
+  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
@@ -56,7 +56,7 @@ yarn hardhat --network goerliSatChain deploy:chain_bridge:satellite_chain \
 yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --chain-id 11 \
-  --relayers "[\"0x70c76fa963f2d6d06bb9c640ab843c96bd48c590\"]" \
+  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
   --relayer-threshold 1 \
   --fee 0 \
   --expiry 1000
@@ -69,7 +69,7 @@ yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
 # the following command generates the chain-bridge config-staging.json
 yarn hardhat config:chain_bridge \
   --networks "[\"rinkebyBaseChain\",\"goerliSatChain\", \"bscTestnetSatChain\"]" \
-  --relayer-address "0x70c76fa963f2d6d06bb9c640ab843c96bd48c590"
+  --relayer-address "0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590"
 
 chainbridge --config config-staging.json
 ```
