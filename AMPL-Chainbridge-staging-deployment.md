@@ -10,57 +10,39 @@ export PASSPHRASE=
 
 ```
 # use existing deployment
-yarn hardhat --network rinkebyBaseChain deploy:use_deployed \
+yarn hardhat --network ropstenBaseChain deploy:use_deployed \
   --ampleforth-deployment-yaml "https://raw.githubusercontent.com/ampleforth/uFragments-eth-integration/master/migrations/deployments/rinkeby-staging.yaml?token=ABPZMDWFRG2VQF4Y47CTA2DAMHWGW"
 
 # create new deployment
-yarn hardhat --network rinkebyBaseChain testnet:deploy:ampleforth \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE
+yarn hardhat --network ropstenBaseChain testnet:deploy:ampleforth \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE 
 
-yarn hardhat \
-  --network goerliSatChain \
-  deploy:ampleforth_xc \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --token-name "Goerli ChainBridge Ample" \
-  --token-symbol "GOERLI-CB-AMPL" \
-  --base-chain-network rinkebyBaseChain
-
+# deploy on bsc testnet
 yarn hardhat \
   --network bscTestnetSatChain \
   deploy:ampleforth_xc \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --token-name "BSC ChainBridge Ample" \
   --token-symbol "BSC-CB-AMPL" \
-  --base-chain-network rinkebyBaseChain
+  --base-chain-network ropstenBaseChain
 ```
 
-3) Deploy Chain bridge contracts and connections
+3) Use deployed chain bridge contract and deploy handlers
 
 ```
-yarn hardhat --network rinkebyBaseChain deploy:chain_bridge:base_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 1 \
-  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
-  --relayer-threshold 1 \
-  --fee 0 \
-  --expiry 1000
+yarn hardhat --network ropstenBaseChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xC88a3D4AabFB2b91e076bE50C3FA1b8E040cFDc1"
 
-yarn hardhat --network goerliSatChain deploy:chain_bridge:satellite_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 10 \
-  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
-  --relayer-threshold 1 \
-  --fee 0 \
-  --expiry 1000
+yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0x26c61e08d6fd620420079ED4B90Ec4a99c6bCEaa"
 
-yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
+yarn hardhat --network ropstenBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --chain-id 11 \
-  --relayers "[\"0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590\"]" \
-  --relayer-threshold 1 \
-  --fee 0 \
-  --expiry 1000
+  --use-deployed true
 
+yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
 ```
 
 4. Generate the chain-bridge config file required to run relayers
@@ -68,7 +50,7 @@ yarn hardhat --network bscTestnetSatChain deploy:chain_bridge:satellite_chain \
 ```
 # the following command generates the chain-bridge config-staging.json
 yarn hardhat config:chain_bridge \
-  --networks "[\"rinkebyBaseChain\",\"goerliSatChain\", \"bscTestnetSatChain\"]" \
+  --networks "[\"ropstenBaseChain\",\"bscTestnetSatChain\"]" \
   --relayer-address "0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590"
 
 chainbridge --config config-staging.json
@@ -79,40 +61,40 @@ chainbridge --config config-staging.json
 ```
 # prints ampl state
 yarn hardhat info:ampl \
-  --networks "[\"rinkebyBaseChain\",\"goerliSatChain\", \"bscTestnetSatChain\"]"
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]"
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
-  --networks "[\"rinkebyBaseChain\",\"goerliSatChain\", \"bscTestnetSatChain\"]" \
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]" \
   --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
 
 # prints bridge state
 yarn hardhat info:chain_bridge \
-  --networks "[\"rinkebyBaseChain\",\"goerliSatChain\", \"bscTestnetSatChain\"]"
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]"
 ```
 
 
 6. Cross-chain transactions
 
 ```
-yarn hardhat --network rinkebyBaseChain testnet:rebase:base_chain \
+yarn hardhat --network ropstenBaseChain testnet:rebase:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --rebase-perc 10
 
 # report rebase from base-chain to satellite-chains
-yarn hardhat --network rinkebyBaseChain report_rebase:base_chain \
-  --satellite-chain-networks "[\"goerliSatChain\", \"bscTestnetSatChain\"]" \
+yarn hardhat --network ropstenBaseChain report_rebase:base_chain \
+  --satellite-chain-networks "[\"bscTestnetSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat rebase:satellite_chain \
-  --networks "[\"goerliSatChain\", \"bscTestnetSatChain\"]" \
+  --networks "[\"bscTestnetSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
 # cross-chain transfer from base to satellite
-yarn hardhat --network rinkebyBaseChain xc_transfer \
-  --target-chain-network goerliSatChain \
+yarn hardhat --network ropstenBaseChain xc_transfer \
+  --target-chain-network bscTestnetSatChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
