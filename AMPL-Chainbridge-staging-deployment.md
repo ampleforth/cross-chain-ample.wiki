@@ -31,14 +31,16 @@ yarn hardhat \
 
 ```
 yarn hardhat --network ropstenBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xC88a3D4AabFB2b91e076bE50C3FA1b8E040cFDc1"
-
-yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x26c61e08d6fd620420079ED4B90Ec4a99c6bCEaa"
+  --bridge-address "0xd7fb746e905f60e0f84F5eE545104A05066eCD86" \
+  --generic-handler-address "0x4CbbA9ea441cae4c07cB42549F3b2372c445CDd3"
 
 yarn hardhat --network ropstenBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
+
+yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xa939D6a9E91ebD962f36bD0f7cf1c6C3C12c798f" \
+  --generic-handler-address "0x8E61cC786AaFA0BFd13035a5b0b7A8CcdFB4CE12"
 
 yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
