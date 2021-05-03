@@ -42,4 +42,4 @@ The `AMPLChainBridgeGateway` validates if the `globalAMPLSupply` in the packed d
 4) `GenericHandler` emits `Deposit` log which is reported to the destination chain by the relayers
 
 
-5) On the destination chain 'Bridge.executeProposal` triggers `ChainBridgeXCAmpleGateway.mint` which mints `XCAmple` tokens to the `recipient` wallet.
+5) On the destination chain `Bridge.executeProposal` triggers `ChainBridgeXCAmpleGateway.mint` which mints `XCAmple` tokens to the `recipient` wallet.
