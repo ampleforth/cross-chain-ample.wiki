@@ -118,4 +118,17 @@ yarn hardhat --network ropstenBaseChain xc_transfer \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
 
+# cross-chain transfer from satellite to base
+yarn hardhat --network bscTestnetSatChain xc_transfer \
+  --target-chain-network ropstenBaseChain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 50
+
+# cross-chain transfer from satellite to satellite
+yarn hardhat --network bscTestnetSatChain xc_transfer \
+  --target-chain-network meterTestnetSatChain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 25
 ```
