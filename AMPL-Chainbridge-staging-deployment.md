@@ -84,7 +84,7 @@ yarn hardhat info:ampl \
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
-  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]" \
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\", \"meterTestnetSatChain\" ]" \
   --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
 
 # prints bridge state
