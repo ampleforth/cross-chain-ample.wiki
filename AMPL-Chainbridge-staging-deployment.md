@@ -25,6 +25,15 @@ yarn hardhat \
   --token-name "BSC ChainBridge Ample" \
   --token-symbol "BSC-CB-AMPL" \
   --base-chain-network ropstenBaseChain
+
+# deploy on meter testnet
+yarn hardhat \
+  --network meterTestnetSatChain \
+  deploy:ampleforth_xc \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --token-name "Meter ChainBridge Ample" \
+  --token-symbol "Meter-CB-AMPL" \
+  --base-chain-network ropstenBaseChain
 ```
 
 3) Use deployed chain bridge contract and deploy handlers
@@ -45,6 +54,14 @@ yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_use_deployed \
 yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
+
+yarn hardhat --network meterTestnetSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xcC5A4195323CB835f22A9B7c6C5Cf6691D4419ec" \
+  --generic-handler-address "0xb145C8E7EBbD692cFC495E6a5f414DF6f72503FA"
+
+yarn hardhat --network meterTestnetSatChain deploy:chain_bridge_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
 ```
 
 4. Generate the chain-bridge config file required to run relayers
@@ -52,7 +69,7 @@ yarn hardhat --network bscTestnetSatChain deploy:chain_bridge_satellite_chain \
 ```
 # the following command generates the chain-bridge config-staging.json
 yarn hardhat config:chain_bridge \
-  --networks "[\"ropstenBaseChain\",\"bscTestnetSatChain\"]" \
+  --networks "[\"ropstenBaseChain\",\"bscTestnetSatChain\", \"meterTestnetSatChain\"]" \
   --relayer-address "0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590"
 
 chainbridge --config config-staging.json
@@ -63,7 +80,7 @@ chainbridge --config config-staging.json
 ```
 # prints ampl state
 yarn hardhat info:ampl \
-  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]"
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\", \"meterTestnetSatChain\" ]"
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
@@ -72,7 +89,7 @@ yarn hardhat info:ampl:balance \
 
 # prints bridge state
 yarn hardhat info:chain_bridge \
-  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\"]"
+  --networks "[\"ropstenBaseChain\", \"bscTestnetSatChain\", \"meterTestnetSatChain\" ]"
 ```
 
 
@@ -85,12 +102,12 @@ yarn hardhat --network ropstenBaseChain testnet:rebase:base_chain \
 
 # report rebase from base-chain to satellite-chains
 yarn hardhat --network ropstenBaseChain report_rebase:base_chain \
-  --satellite-chain-networks "[\"bscTestnetSatChain\"]" \
+  --satellite-chain-networks "[\"bscTestnetSatChain\", \"meterTestnetSatChain\" ]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat rebase:satellite_chain \
-  --networks "[\"bscTestnetSatChain\"]" \
+  --networks "[\"bscTestnetSatChain\", \"meterTestnetSatChain\" ]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
