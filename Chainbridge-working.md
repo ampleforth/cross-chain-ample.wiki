@@ -12,7 +12,7 @@ The [Bridge](https://github.com/ChainSafe/chainbridge-solidity/blob/master/contr
 |---|---|---|---|
 | reportRebaseResourceID  | base-chain  | [AMPLChainBridgeGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol) `validateRebaseReport`  | -  |
 | reportRebaseResourceID  | satellite-chain  | -  | [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/satellite-chain/bridge-gateways/ChainBridgeXCAmpleGateway.sol) `reportRebase ` |
-| transferResourceID  | base-chain  |  [AMPLChainBridgeGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol) `validateAndLock` |  [AMPLChainBridgeGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol) `validateUnlock` |
+| transferResourceID  | base-chain  |  [AMPLChainBridgeGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol) `validateAndLock` |  [AMPLChainBridgeGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/base-chain/bridge-gateways/AMPLChainBridgeGateway.sol) `unlock` |
 | transferResourceID  | satellite-chain  |  [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/satellite-chain/bridge-gateways/ChainBridgeXCAmpleGateway.sol) `validateAndBurn` |  [ChainBridgeXCAmpleGateway](https://github.com/ampleforth/cross-chain-ample/blob/master/contracts/satellite-chain/bridge-gateways/ChainBridgeXCAmpleGateway.sol) `mint` |
 
 
