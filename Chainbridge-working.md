@@ -60,15 +60,17 @@ The `validateRebaseReport` function performs a data integrity check if the repor
 
 On the satellite chain the `reportRebase` function updates the new `totalSupply` and `epoch` on the `XCAmpleController` contract, after which `rebase` can be executed on the sat chain.
 
-> **Execution flow:**
+### Execution flow
+
+> _**BaseChain (initiation):**_ 
 >
-> _**BaseChain (initiation):**_ user ->
-> Bridge.deposit(destinationChainID, transferResourceID, data) -> 
+> user -> Bridge.deposit(destinationChainID, transferResourceID, data) -> 
 > GenericHandler.deposit ->
 > AMPLChainBridgeGateway.validateRebaseReport
 >
-> _**SatelliteChain (completion):**_ relayer ->
-> Bridge.executeProposal(chainID, data, resourceID) -> 
+> _**SatelliteChain (completion):**_ 
+>
+> relayer -> Bridge.executeProposal(chainID, data, resourceID) -> 
 > GenericHandler.deposit ->
 > ChainBridgeXCAmpleGateway.reportRebase ->
 > XCAmpleController.reportRebase
@@ -83,34 +85,39 @@ User invokes `Bridge.deposit` with:
 * `destinationChainID`
 * `data`: The `depositor`, `recipient` `amount` and `totalSupply` abi encoded and packed. 
 
-> **Execution flow:**
+### Execution flow
+
+> _**BaseChain (initiation):**_ 
 >
-> _**BaseChain (initiation):**_ user ->
-> 1) approves TokenVault contract
+> user -> approves TokenVault contract
 >
-> 2) Bridge.deposit(destinationChainID, transferResourceID, data) -> 
+> user -> Bridge.deposit(destinationChainID, transferResourceID, data) -> 
 > GenericHandler.deposit ->
 > AMPLChainBridgeGateway.validateAndLock ->
 > TokenVault.lock
 >
-> _**SatelliteChain (completion):**_ relayer ->
-> Bridge.executeProposal(chainID, data, resourceID) -> 
+> _**SatelliteChain (completion):**_ 
+>
+> relayer -> Bridge.executeProposal(chainID, data, resourceID) -> 
 > GenericHandler.deposit ->
 > ChainBridgeXCAmpleGateway.mint ->
 > XCAmpleController.mint ->
 > XCAmple.mint
+
+
+> _**SatelliteChain (initiation):**_ 
 >
-> _**SatelliteChain (initiation):**_ user ->
-> 1) approves XCAmpleController contract
+> user -> approves XCAmpleController contract
 >
-> 2) Bridge.deposit(destinationChainID, transferResourceID, data) -> 
+> user -> Bridge.deposit(destinationChainID, transferResourceID, data) -> 
 > GenericHandler.deposit ->
 > ChainBridgeXCAmpleGateway.validateAndBurn ->
 > XCAmpleController.burn ->
-> XCAmple.burn ->
+> XCAmple.burn
 >
-> _**BaseChain (completion):**_ relayer ->
-> Bridge.executeProposal(chainID, data, resourceID) -> 
+> _**BaseChain (completion):**_ 
+>
+> relayer -> Bridge.executeProposal(chainID, data, resourceID) -> 
 > GenericHandler.deposit ->
 > AMPLChainBridgeGateway.unlock ->
 > TokenVault.unlock
