@@ -63,7 +63,7 @@ On the satellite chain the `reportRebase` function updates the new `totalSupply`
 > **Execution flow:**
 >
 > _**BaseChain (initiation):**_ user ->
-> Bridge.deposit(destinationChainID, reportRebaseResourceID, data) -> 
+> Bridge.deposit(destinationChainID, transferResourceID, data) -> 
 > GenericHandler.deposit ->
 > AMPLChainBridgeGateway.validateRebaseReport
 >
@@ -75,3 +75,42 @@ On the satellite chain the `reportRebase` function updates the new `totalSupply`
 
 
 ## Transfer
+
+It can be triggered by any user on either the base chain (ethereum) or any satellite chain. 
+
+User invokes `Bridge.deposit` with:
+* `transferResourceID`
+* `destinationChainID`
+* `data`: The `depositor`, `recipient` `amount` and `totalSupply` abi encoded and packed. 
+
+> **Execution flow:**
+>
+> _**BaseChain (initiation):**_ user ->
+> 1) approves TokenVault contract
+>
+> 2) Bridge.deposit(destinationChainID, transferResourceID, data) -> 
+> GenericHandler.deposit ->
+> AMPLChainBridgeGateway.validateAndLock ->
+> TokenVault.lock
+>
+> _**SatelliteChain (completion):**_ relayer ->
+> Bridge.executeProposal(chainID, data, resourceID) -> 
+> GenericHandler.deposit ->
+> ChainBridgeXCAmpleGateway.mint ->
+> XCAmpleController.mint ->
+> XCAmple.mint
+>
+> _**SatelliteChain (initiation):**_ user ->
+> 1) approves XCAmpleController contract
+>
+> 2) Bridge.deposit(destinationChainID, transferResourceID, data) -> 
+> GenericHandler.deposit ->
+> ChainBridgeXCAmpleGateway.validateAndBurn ->
+> XCAmpleController.burn ->
+> XCAmple.burn ->
+>
+> _**BaseChain (completion):**_ relayer ->
+> Bridge.executeProposal(chainID, data, resourceID) -> 
+> GenericHandler.deposit ->
+> AMPLChainBridgeGateway.unlock ->
+> TokenVault.unlock
