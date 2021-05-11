@@ -60,5 +60,18 @@ The `validateRebaseReport` function performs a data integrity check if the repor
 
 On the satellite chain the `reportRebase` function updates the new `totalSupply` and `epoch` on the `XCAmpleController` contract, after which `rebase` can be executed on the sat chain.
 
+> **Execution flow:**
+>
+> _**BaseChain (initiation):**_ user ->
+> Bridge.deposit(destinationChainID, reportRebaseResourceID, data) -> 
+> GenericHandler.deposit ->
+> AMPLChainBridgeGateway.validateRebaseReport
+>
+> _**SatelliteChain (completion):**_ relayer ->
+> Bridge.executeProposal(chainID, data, resourceID) -> 
+> GenericHandler.deposit ->
+> ChainBridgeXCAmpleGateway.reportRebase ->
+> XCAmpleController.reportRebase
+
 
 ## Transfer
