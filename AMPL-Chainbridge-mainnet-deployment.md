@@ -47,18 +47,7 @@ yarn hardhat --network bscSatChain deploy:chain_bridge_satellite_chain \
   --use-deployed true
 ```
 
-4. Generate the chain-bridge config file required to run relayers
-
-```
-# the following command generates the chain-bridge config-staging.json
-yarn hardhat config:chain_bridge \
-  --networks "[\"ethereumBaseChain\",\"bscSatChain\"]" \
-  --relayer-address "0x70C76Fa963F2d6D06BB9c640Ab843C96Bd48c590"
-
-chainbridge --config config-staging.json
-```
-
-5. Inspect state
+4. Inspect state
 
 ```
 # prints ampl state
@@ -76,7 +65,7 @@ yarn hardhat info:chain_bridge \
 ```
 
 
-6. Cross-chain transactions
+5. Cross-chain transactions
 
 ```
 # report rebase from base-chain to satellite-chains
