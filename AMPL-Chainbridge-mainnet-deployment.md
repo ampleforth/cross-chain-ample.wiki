@@ -14,7 +14,7 @@ yarn hardhat --network ethereumBaseChain deploy:use_deployed \
   --ampleforth-deployment-yaml "https://raw.githubusercontent.com/ampleforth/uFragments-eth-integration/master/migrations/deployments/mainnet-prod.yaml?token=ABPZMDVRUTAMJAQJVMZO7M3AVZRYA"
 
 # deploy on bsc
-export ETHERSCAN_API_KEY=7W2WWJ25WP8VTYMR25NH1IN2K2UU182HNT
+export ETHERSCAN_API_KEY=BSC_API_KEY
 yarn hardhat \
   --network bscSatChain \
   deploy:ampleforth_xc \
@@ -27,7 +27,7 @@ yarn hardhat \
 3) Use deployed chain bridge contract and deploy handlers
 
 ```
-source .env
+export ETHERSCAN_API_KEY=ETH_API_KEY
 yarn hardhat --network ethereumBaseChain deploy:chain_bridge_use_deployed \
   --bridge-address "0x0682642d18ebb4bb5e759AF07A7DE4eADAE8E8c5" \
   --generic-handler-address "0x30b7026e9E5b35C844F6B115Ab4558c3F7e7e3B1"
@@ -37,7 +37,7 @@ yarn hardhat --network ethereumBaseChain deploy:chain_bridge_base_chain \
   --use-deployed true
 
 #deploy on bsc
-export ETHERSCAN_API_KEY=7W2WWJ25WP8VTYMR25NH1IN2K2UU182HNT  
+export ETHERSCAN_API_KEY=BSC_API_KEY
 yarn hardhat --network bscSatChain deploy:chain_bridge_use_deployed \
   --bridge-address "0x39fCb6203cf870F5E37DcCabF99F9bC39108CA70" \
   --generic-handler-address "0x047B69380FD7257274361ED9BEc137Ddf0dfc75e"
