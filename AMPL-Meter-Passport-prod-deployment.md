@@ -83,13 +83,13 @@ yarn hardhat rebase:satellite_chain \
 yarn hardhat --network prodEthereumBaseChain xc_transfer \
   --target-chain-network prodBscSatChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
-  --amount 100
+  --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
+  --amount 1
 
 # cross-chain transfer from satellite to base
 yarn hardhat --network prodBscSatChain xc_transfer \
   --target-chain-network prodEthereumBaseChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
-  --amount 50
+  --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
+  --amount 1
 ```
