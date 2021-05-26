@@ -62,6 +62,9 @@ yarn hardhat info:ampl:balance \
 # prints bridge state
 yarn hardhat info:chain_bridge \
   --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]"
+
+# get transaction history
+yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]" --output-csv-path prod-tx.csv
 ```
 
 
