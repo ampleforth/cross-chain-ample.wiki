@@ -90,6 +90,9 @@ yarn hardhat info:ampl:balance \
 # prints bridge state
 yarn hardhat info:chain_bridge \
   --networks "[\"devRopstenBaseChain\", \"devBscTestnetSatChain\", \"devMeterTestnetSatChain\" ]"
+
+# get transaction history
+yarn hardhat info:cb_ampl_tx --networks "[\"devRopstenBaseChain\", \"devBscTestnetSatChain\", \"devMeterTestnetSatChain\"]" --output-csv-path dev-tx.csv
 ```
 
 
