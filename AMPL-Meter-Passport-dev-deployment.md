@@ -17,6 +17,10 @@ yarn hardhat --network devRopstenBaseChain deploy:use_deployed \
 yarn hardhat --network devRopstenBaseChain testnet:deploy:ampleforth \
   --keyfile $KEYFILE --passphrase $PASSPHRASE 
 
+yarn hardhat --network devRopstenBaseChain deploy:token_vault \
+  --bridge "chainBridge" \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE 
+
 # deploy on bsc testnet
 yarn hardhat \
   --network devBscTestnetSatChain \
@@ -40,24 +44,24 @@ yarn hardhat \
 
 ```
 yarn hardhat --network devRopstenBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xd7fb746e905f60e0f84F5eE545104A05066eCD86" \
-  --generic-handler-address "0x4CbbA9ea441cae4c07cB42549F3b2372c445CDd3"
+  --bridge-address "0xf137D4391bb510a6bDd7F486980D5a3F8639A56E" \
+  --generic-handler-address "0xBAb8402E278F45d51BB342525716611fE1090027"
 
 yarn hardhat --network devRopstenBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
 
 yarn hardhat --network devBscTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xa939D6a9E91ebD962f36bD0f7cf1c6C3C12c798f" \
-  --generic-handler-address "0x8E61cC786AaFA0BFd13035a5b0b7A8CcdFB4CE12"
+  --bridge-address "0xD58A75F1217E0e5c8776e5178dCe9050B3A82aC9" \
+  --generic-handler-address "0xb264Cf6be02f17BF638Cd59F63C68Ec3036b32b5"
 
 yarn hardhat --network devBscTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
 
 yarn hardhat --network devMeterTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xcC5A4195323CB835f22A9B7c6C5Cf6691D4419ec" \
-  --generic-handler-address "0xb145C8E7EBbD692cFC495E6a5f414DF6f72503FA"
+  --bridge-address "0x8411Abf226C67c566Ca53Db06F206174b2d908cd" \
+  --generic-handler-address "0x56f03E0B73fa6Ff6704CA399CE88282EDcF9FeEA"
 
 yarn hardhat --network devMeterTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
