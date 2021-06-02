@@ -44,7 +44,7 @@ yarn hardhat \
 
 ```
 yarn hardhat --network devRopstenBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xf137D4391bb510a6bDd7F486980D5a3F8639A56E" \
+  --bridge-address "0x6fC272eD9B6B947a7858DF30D7DD2D8173306EA8" \
   --generic-handler-address "0xBAb8402E278F45d51BB342525716611fE1090027"
 
 yarn hardhat --network devRopstenBaseChain deploy:chain_bridge_base_chain \
@@ -52,7 +52,7 @@ yarn hardhat --network devRopstenBaseChain deploy:chain_bridge_base_chain \
   --use-deployed true
 
 yarn hardhat --network devBscTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xD58A75F1217E0e5c8776e5178dCe9050B3A82aC9" \
+  --bridge-address "0xcCeA086cbb7DA6bA5eb004fAd435F9b7712bA80e" \
   --generic-handler-address "0xb264Cf6be02f17BF638Cd59F63C68Ec3036b32b5"
 
 yarn hardhat --network devBscTestnetSatChain deploy:chain_bridge_satellite_chain \
@@ -60,7 +60,7 @@ yarn hardhat --network devBscTestnetSatChain deploy:chain_bridge_satellite_chain
   --use-deployed true
 
 yarn hardhat --network devMeterTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x8411Abf226C67c566Ca53Db06F206174b2d908cd" \
+  --bridge-address "0x4E68f5f704878e69AF9d58D5616168d69f1D03e4" \
   --generic-handler-address "0x56f03E0B73fa6Ff6704CA399CE88282EDcF9FeEA"
 
 yarn hardhat --network devMeterTestnetSatChain deploy:chain_bridge_satellite_chain \
