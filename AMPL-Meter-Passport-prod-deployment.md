@@ -29,8 +29,8 @@ yarn hardhat \
 ```
 export ETHERSCAN_API_KEY=ETH_API_KEY
 yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x0682642d18ebb4bb5e759AF07A7DE4eADAE8E8c5" \
-  --generic-handler-address "0x30b7026e9E5b35C844F6B115Ab4558c3F7e7e3B1"
+  --bridge-address "0xbD515E41DF155112Cc883f8981CB763a286261be" \
+  --generic-handler-address "0x517828d2549cEC09386f89a67E92825E26740240"
 
 yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
@@ -39,8 +39,8 @@ yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_base_chain \
 #deploy on bsc
 export ETHERSCAN_API_KEY=BSC_API_KEY
 yarn hardhat --network prodBscSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x39fCb6203cf870F5E37DcCabF99F9bC39108CA70" \
-  --generic-handler-address "0x047B69380FD7257274361ED9BEc137Ddf0dfc75e"
+  --bridge-address "0x223fafbc2cA53A75CcfF5B2369128d3d1a828F36" \
+  --generic-handler-address "0x83Fc24eB56121FA2A05e0b5170E7310738425839"
 
 yarn hardhat --network prodBscSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
