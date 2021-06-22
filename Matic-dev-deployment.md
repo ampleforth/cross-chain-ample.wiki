@@ -63,7 +63,7 @@ yarn hardhat info:ampl:balance \
 ```
 
 
-6. Cross-chain transactions
+5. Cross-chain transactions
 
 ```
 yarn hardhat --network devGoerliBaseChain testnet:rebase:base_chain \
@@ -81,23 +81,14 @@ yarn hardhat rebase:satellite_chain \
 
 
 # cross-chain transfer from base to satellite
-yarn hardhat --network devRopstenBaseChain xc_transfer \
-  --target-chain-network devBscTestnetSatChain \
+yarn hardhat --network devGoerliBaseChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
 
 # cross-chain transfer from satellite to base
-yarn hardhat --network devBscTestnetSatChain xc_transfer \
-  --target-chain-network devRopstenBaseChain \
+yarn hardhat --network devMumbaiSatChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 50
-
-# cross-chain transfer from satellite to satellite
-yarn hardhat --network devBscTestnetSatChain xc_transfer \
-  --target-chain-network devMeterTestnetSatChain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
-  --amount 25
 ```
