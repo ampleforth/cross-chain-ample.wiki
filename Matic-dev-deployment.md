@@ -41,8 +41,10 @@ yarn hardhat --network devMumbaiSatChain deploy:matic_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --fx-child "0xCf73231F28B7331BBe3124B907840A94851f9f11"
 
-
-# write script to hook contracts together
+yarn hardhat deploy:matic_connection \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --base-chain-network "devGoerliBaseChain" \
+  --sat-chain-network "devMumbaiSatChain"
 ```
 
 4. Inspect state
@@ -64,18 +66,17 @@ yarn hardhat info:ampl:balance \
 6. Cross-chain transactions
 
 ```
-yarn hardhat --network devRopstenBaseChain testnet:rebase:base_chain \
+yarn hardhat --network devGoerliBaseChain testnet:rebase:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --rebase-perc 10
 
 # report rebase from base-chain to satellite-chains
-yarn hardhat --network devRopstenBaseChain report_rebase:base_chain \
-  --satellite-chain-networks "[\"devBscTestnetSatChain\", \"devMeterTestnetSatChain\" ]" \
+yarn hardhat --network devGoerliBaseChain matic:report_rebase:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat rebase:satellite_chain \
-  --networks "[\"devBscTestnetSatChain\", \"devMeterTestnetSatChain\" ]" \
+  --networks "[\"devMumbaiSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
