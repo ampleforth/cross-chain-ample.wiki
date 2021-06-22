@@ -7,7 +7,7 @@
 * [Data packing](https://github.com/ampleforth/cross-chain-ample/wiki/Chainbridge-working)
 * [Execution flow](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Chainbridge-XC-execution-flow)
 
-### Contract setup
+## Contract setup
 * [Chain bridge Local geth](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Chainbridge---local-geth-deployment)
 * [Meter Passport dev](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Meter-Passport-dev-deployment)
 * [Matic dev](https://github.com/ampleforth/cross-chain-ample/wiki/Matic-dev-deployment)
