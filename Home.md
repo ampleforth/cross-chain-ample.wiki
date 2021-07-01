@@ -11,3 +11,4 @@
 * [Meter Passport dev](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Meter-Passport-dev-deployment)
 * [Matic dev](https://github.com/ampleforth/cross-chain-ample/wiki/Matic-dev-deployment)
 * [Meter Passport prod](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Meter-Passport-prod-deployment)
+* [Matic prod](https://github.com/ampleforth/cross-chain-ample/wiki/Matic-prod-deployment)
