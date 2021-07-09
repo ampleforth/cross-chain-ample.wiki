@@ -15,6 +15,7 @@ yarn hardhat --network prodEthereumBaseChain deploy:token_vault \
   --keyfile $KEYFILE --passphrase $PASSPHRASE 
 
 # deploy on matic mainnet
+export ETHERSCAN_API_KEY=PLOYGON_API_KEY
 yarn hardhat \
   --network prodMaticSatChain \
   deploy:ampleforth_xc \
@@ -25,7 +26,7 @@ yarn hardhat \
 
 ```
 
-3) Use deployed chain bridge contract and deploy handlers
+3) Deploy gateway contracts and connections
 
 ```
 yarn hardhat --network prodEthereumBaseChain deploy:matic_base_chain \
@@ -33,6 +34,7 @@ yarn hardhat --network prodEthereumBaseChain deploy:matic_base_chain \
   --checkpoint-manager "0x86e4dc95c7fbdbf52e33d563bbdb00823894c287" \
   --fx-root "0xfe5e5D361b2ad62c541bAb87C45a0B9B018389a2"
 
+export ETHERSCAN_API_KEY=PLOYGON_API_KEY
 yarn hardhat --network prodMaticSatChain deploy:matic_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --fx-child "0x8397259c983751DAf40400790063935a11afa28a"
