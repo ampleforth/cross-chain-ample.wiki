@@ -30,12 +30,12 @@ yarn hardhat \
 ```
 yarn hardhat --network prodEthereumBaseChain deploy:matic_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --checkpoint-manager "0x2890bA17EfE978480615e330ecB65333b880928e" \
-  --fx-root "0x3d1d3E34f7fB6D26245E6640E1c50710eFFf15bA"
+  --checkpoint-manager "0x86e4dc95c7fbdbf52e33d563bbdb00823894c287" \
+  --fx-root "0xfe5e5D361b2ad62c541bAb87C45a0B9B018389a2"
 
 yarn hardhat --network prodMaticSatChain deploy:matic_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --fx-child "0xCf73231F28B7331BBe3124B907840A94851f9f11"
+  --fx-child "0x8397259c983751DAf40400790063935a11afa28a"
 
 yarn hardhat deploy:matic_connection \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
@@ -68,7 +68,7 @@ yarn hardhat info:ampl \
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
   --networks "[\"prodEthereumBaseChain\", \"prodMaticSatChain\" ]" \
-  --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
+  --wallet "0x5A617f363674489339226E8A448307763a43108F"
 
 ```
 
@@ -90,12 +90,12 @@ yarn hardhat rebase:satellite_chain \
 # cross-chain transfer from base to satellite
 yarn hardhat --network prodEthereumBaseChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
   --amount 100
 
 # cross-chain transfer from satellite to base
 yarn hardhat --network prodMaticSatChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
   --amount 50
 ```
