@@ -29,7 +29,7 @@ yarn hardhat \
 
 ```
 
-3) Use deployed chain bridge contract and deploy handlers
+3) Deploy gateway contracts
 
 ```
 yarn hardhat --network dev2GoerliBaseChain deploy:matic_base_chain \
