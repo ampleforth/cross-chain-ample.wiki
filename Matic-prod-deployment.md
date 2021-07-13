@@ -100,4 +100,10 @@ yarn hardhat --network prodMaticSatChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
   --amount 50
+
+yarn hardhat matic:xc_transfer:commit \
+ --keyfile $KEYFILE --passphrase $PASSPHRASE \
+ --base-chain-network "prodEthereumBaseChain" \
+ --sat-chain-network "prodMaticSatChain" \
+ --tx-hash "PASTE_FROM_PREV"
 ```
