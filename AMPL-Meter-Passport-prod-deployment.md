@@ -19,8 +19,17 @@ yarn hardhat \
   --network prodBscSatChain \
   deploy:ampleforth_xc \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --token-name "Ample BSC (BRG Meter Passport)" \
-  --token-symbol "AMPL-BSC-mp" \
+  --token-name "Ampleforth secured by Meter Passport" \
+  --token-symbol "AMPL" \
+  --base-chain-network prodEthereumBaseChain
+
+# deploy on avax-c-chain, verify manually
+yarn hardhat \
+  --network prodAvaxSatChain \
+  deploy:ampleforth_xc \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --token-name "Ampleforth secured by Meter Passport" \
+  --token-symbol "AMPL" \
   --base-chain-network prodEthereumBaseChain
 ```
 
@@ -45,6 +54,15 @@ yarn hardhat --network prodBscSatChain deploy:chain_bridge_use_deployed \
 yarn hardhat --network prodBscSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
+
+# deploy on avax-c-chain, verify manually
+yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xF41e7FC4eC990298d36f667B93951c9dba65224e" \
+  --generic-handler-address "0x123455360bE78C9289B38bcb4DbA427D9a6cD440"
+
+yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
 ```
 
 4. Inspect state
@@ -52,19 +70,19 @@ yarn hardhat --network prodBscSatChain deploy:chain_bridge_satellite_chain \
 ```
 # prints ampl state
 yarn hardhat info:ampl \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]"
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]"
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]" \
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]" \
   --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
 
 # prints bridge state
 yarn hardhat info:chain_bridge \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]"
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]"
 
 # get transaction history
-yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\"]" --output-csv-path prod-tx.csv
+yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]" --output-csv-path prod-tx.csv
 ```
 
 
@@ -73,7 +91,7 @@ yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSa
 ```
 # report rebase from base-chain to satellite-chains
 yarn hardhat --network prodEthereumBaseChain report_rebase:base_chain \
-  --satellite-chain-networks "[\"prodBscSatChain\"]" \
+  --satellite-chain-networks "[\"prodBscSatChain\", \"prodAvaxSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
