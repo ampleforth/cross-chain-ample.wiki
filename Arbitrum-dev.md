@@ -65,7 +65,7 @@ yarn hardhat --network dev3RinkebyBaseChain deploy:rebase_reporter:prep_tx \
 # prints ampl state
 yarn hardhat info:ampl \
   --networks "[\"dev3RinkebyBaseChain\", \"dev3RinkebyArbitrumSatChain\"]" \
-  --bridge "matic"
+  --bridge "arbitrum"
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
@@ -82,31 +82,26 @@ yarn hardhat --network dev3RinkebyBaseChain testnet:rebase:base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --rebase-perc 10
 
-# report rebase from base-chain to satellite-chains
-yarn hardhat --network dev3RinkebyBaseChain matic:report_rebase:base_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE
+# report rebase from base-chain to satellite-chain
+yarn hardhat --network dev3RinkebyBaseChain arbitrum:report_rebase \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --sat-chain-network "dev3RinkebyArbitrumSatChain"
 
-# wait for relayer to report rebase execute rebase on satellite chains
+# wait for relayer to report rebase execute rebase on satellite chain
 yarn hardhat rebase:satellite_chain \
   --networks "[\"dev3RinkebyArbitrumSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
 # cross-chain transfer from base to satellite
-yarn hardhat --network dev3RinkebyBaseChain matic:xc_transfer \
+yarn hardhat --network dev3RinkebyBaseChain arbitrum:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
 
 # cross-chain transfer from satellite to base
-yarn hardhat --network dev3RinkebyArbitrumSatChain matic:xc_transfer \
+yarn hardhat --network dev3RinkebyArbitrumSatChain arbitrum:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 50
-
-yarn hardhat matic:xc_transfer:commit \
- --keyfile $KEYFILE --passphrase $PASSPHRASE \
- --base-chain-network "dev3RinkebyBaseChain" \
- --sat-chain-network "dev3RinkebyArbitrumSatChain" \
- --tx-hash "PASTE_FROM_PREV"
 ```
