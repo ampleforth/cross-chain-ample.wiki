@@ -91,7 +91,7 @@ yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSa
 
 ```
 # report rebase from base-chain to satellite-chains
-yarn hardhat --network prodEthereumBaseChain report_rebase:base_chain \
+yarn hardhat --network prodEthereumBaseChain chain_bridge:report_rebase \
   --satellite-chain-networks "[\"prodBscSatChain\", \"prodAvaxSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
@@ -102,16 +102,18 @@ yarn hardhat rebase:satellite_chain \
 
 
 # cross-chain transfer from base to satellite
-yarn hardhat --network prodEthereumBaseChain xc_transfer \
+yarn hardhat --network prodEthereumBaseChain chain_bridge:xc_transfer \
   --target-chain-network prodBscSatChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
-  --amount 1
+  --amount 1 \
+  --bridge chainBridge
 
 # cross-chain transfer from satellite to base
 yarn hardhat --network prodBscSatChain xc_transfer \
   --target-chain-network prodEthereumBaseChain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x5A617f363674489339226E8A448307763a43108F" \
-  --amount 1
+  --amount 1 \
+  --bridge chainBridge
 ```
