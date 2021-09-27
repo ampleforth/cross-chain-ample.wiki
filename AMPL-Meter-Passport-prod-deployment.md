@@ -71,6 +71,7 @@ yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
 # prints ampl state
 yarn hardhat info:ampl \
   --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]"
+  --bridge chainBridge
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
