@@ -56,7 +56,7 @@ yarn hardhat --network dev3RinkebyBaseChain deploy:rebase_reporter \
 
 yarn hardhat --network dev3RinkebyBaseChain deploy:rebase_reporter:prep_tx \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --bridge "matic" \
+  --bridge "arbitrum" \
   --satellite-chain-networks "[\"dev3RinkebyArbitrumSatChain\" ]"
 ```
 
