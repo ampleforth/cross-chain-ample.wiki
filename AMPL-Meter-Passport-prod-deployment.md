@@ -31,6 +31,15 @@ yarn hardhat \
   --token-name "Ampleforth secured by Meter Passport" \
   --token-symbol "AMPL" \
   --base-chain-network prodEthereumBaseChain
+
+# deploy on meter chain, verify manually
+yarn hardhat \
+  --network prodMeterSatChain \
+  deploy:ampleforth_xc \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --token-name "Ampleforth secured by Meter Passport" \
+  --token-symbol "AMPL" \
+  --base-chain-network prodEthereumBaseChain
 ```
 
 3) Use deployed chain bridge contract and deploy handlers
@@ -63,6 +72,15 @@ yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_use_deployed \
 yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
+
+# deploy on meter, verify manually
+yarn hardhat --network prodMeterSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0x3f396Af107049232Bc2804C171ecad65DBCC0323" \
+  --generic-handler-address "0x89CA53Bf11d24D32A7aC3aDb7750868360c90590"
+
+yarn hardhat --network prodMeterSatChain deploy:chain_bridge_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
 ```
 
 4. Inspect state
@@ -70,17 +88,17 @@ yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
 ```
 # prints ampl state
 yarn hardhat info:ampl \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]"
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]" \
   --bridge chainBridge
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]" \
-  --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]" \
+  --wallet "0x5A617f363674489339226E8A448307763a43108F"
 
 # prints bridge state
 yarn hardhat info:chain_bridge \
-  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]"
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]"
 
 # get transaction history
 yarn hardhat info:cb_ampl_tx --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\"]" --output-csv-path prod-tx.csv
