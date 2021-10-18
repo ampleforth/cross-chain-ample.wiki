@@ -8,7 +8,7 @@ In the case of meter passport the meter relayers are different from the nodes wh
 
 If the bridge is compromised, it means that only the escrowed funds on the main chain can be stolen. This would mean that the XC-AMPL on the satellite chains are not backed by actual AMPL on the main chain and can lead economic attacks on the defi protocols in the satellite chains (limited to ones using XC-AMPL). 
 
-If the satellite chain it is compromised, it means that the escrowed funds on the main can be stolen as well as attacker can change the l2 ledger breaking any/all defi protocols (NOT limited to ones using XC-AMPL). 
+If the satellite chain is compromised, it means that the escrowed funds on the main can be stolen as well as attacker can change the l2 ledger breaking any/all defi protocols (NOT limited to ones using XC-AMPL). 
 
 ## Cross chain transfer
 
