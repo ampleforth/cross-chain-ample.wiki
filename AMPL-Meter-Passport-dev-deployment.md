@@ -142,3 +142,13 @@ yarn hardhat --network dev1BscTestnetSatChain xc_transfer \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 25
 ```
+
+7. Upgrade
+
+```
+yarn hardhat --network dev1BscTestnetSatChain upgrade:xc_ample \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE 
+
+yarn hardhat --network dev1MeterTestnetSatChain upgrade:xc_ample \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE 
+```
