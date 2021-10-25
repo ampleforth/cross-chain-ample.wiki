@@ -53,8 +53,7 @@ yarn hardhat deploy:arbitrum_connection \
 ```
 # prints ampl state
 yarn hardhat info:ampl \
-  --networks "[\"dev3RinkebyBaseChain\", \"dev3RinkebyArbitrumSatChain\"]" \
-  --bridge "arbitrum"
+  --networks "[\"dev3RinkebyBaseChain\", \"dev3RinkebyArbitrumSatChain\"]" 
 
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
