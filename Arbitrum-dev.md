@@ -48,20 +48,7 @@ yarn hardhat deploy:arbitrum_connection \
 ```
 
 
-4. Deploy and setup rebase report batcher utility if not already deployed
-
-```
-yarn hardhat --network dev3RinkebyBaseChain deploy:rebase_reporter \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE 
-
-yarn hardhat --network dev3RinkebyBaseChain deploy:rebase_reporter:prep_tx \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --bridge "arbitrum" \
-  --satellite-chain-networks "[\"dev3RinkebyArbitrumSatChain\" ]"
-```
-
-
-5. Inspect state
+4. Inspect state
 
 ```
 # prints ampl state
@@ -77,7 +64,7 @@ yarn hardhat info:ampl:balance \
 ```
 
 
-6. Cross-chain transactions
+5. Cross-chain transactions
 
 ```
 yarn hardhat --network dev3RinkebyBaseChain testnet:rebase:base_chain \
