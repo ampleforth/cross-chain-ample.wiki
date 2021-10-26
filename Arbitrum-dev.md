@@ -44,7 +44,13 @@ yarn hardhat deploy:arbitrum_connection \
   --sat-chain-network "dev3RinkebyArbitrumSatChain" \
   --base-inbox "0x578BAde599406A8fE3d24Fd7f7211c0911F5B29e" \
   --base-router "0x70C143928eCfFaf9F5b406f7f4fC28Dc43d68380" \
-  --sat-router "0x9413AD42910c1eA60c737dB5f58d1C504498a3cD" 
+  --sat-router "0x9413AD42910c1eA60c737dB5f58d1C504498a3cD"
+
+yarn hardhat deploy:arbitrum_register_testnet \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --base-chain-network "dev3RinkebyBaseChain" \
+  --sat-chain-network "dev3RinkebyArbitrumSatChain" \
+  --base-router "0x70C143928eCfFaf9F5b406f7f4fC28Dc43d68380"
 ```
 
 
