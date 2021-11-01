@@ -143,12 +143,3 @@ yarn hardhat --network dev1BscTestnetSatChain xc_transfer \
   --amount 25
 ```
 
-7. Upgrade
-
-```
-yarn hardhat --network dev1BscTestnetSatChain upgrade:xc_ample \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE 
-
-yarn hardhat --network dev1MeterTestnetSatChain upgrade:xc_ample \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE 
-```
