@@ -1,4 +1,4 @@
-### Networks
+## Networks
 
 ```
 # live
@@ -10,7 +10,7 @@ prodMeterSatChain
 prodMaticSatChain
 ```
 
-### Verification
+## Verification
 
 Verify smart contract code on the chain's etherscan explorer. Check if the contract implementations match the desired versions. Addresses can be found in the `sdk` folder.
 
@@ -24,7 +24,7 @@ Verify smart contract code on the chain's etherscan explorer. Check if the contr
 * Token vault
 * Gateway contracts
 
-### State examination
+## State examination
 Examine the contract state variables through the script
 
 ```
@@ -38,7 +38,7 @@ Examine the contract state variables through the script
   --networks "[\"prodEthereumBaseChain\", \"INSERT_NETWORK_NAME_HERE\"]"
 ```
 
-### Checklist
+## Checklist
 
 - [ ] Verify the "owner" of the `ProxyAdmin`, `XCAmpleController`, `XCAmple` points to the Bridge DAO.
 - [ ] Verify the whitelisted gateways on `XCAmpleController` point to the appropriate gateway contracts (and no in correct addresses are whitelisted)
