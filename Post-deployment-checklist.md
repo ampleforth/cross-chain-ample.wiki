@@ -48,7 +48,7 @@ Examine the contract state variables through the script
 - [ ] Verify the gateway contracts on the base chain point to the correct Monetary policy and AMPL ERC-20 addresses.
 
 
-### Governance leavers
+## Governance leavers
 - Proxy admin owner can upgrade the `XCAmpleController` and `XCAmple` contracts. (will be relinquished when safe)
 - XCAmpleController owner can add/remove gateways and update reference to RebaseRelayer (orchestrator)
 - RebaseRelayer owner can add remove transactions to/from the batch
