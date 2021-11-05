@@ -1,3 +1,15 @@
+### Networks
+
+```
+# live
+prodBscSatChain
+prodAvaxSatChain
+
+# staging
+prodMeterSatChain
+prodMaticSatChain
+```
+
 ### Verification
 
 Verify smart contract code on the chain's etherscan explorer. Check if the contract implementations match the desired versions. Addresses can be found in the `sdk` folder.
