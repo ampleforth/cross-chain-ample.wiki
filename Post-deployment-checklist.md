@@ -16,7 +16,12 @@ Verify smart contract code on the chain's etherscan explorer. Check if the contr
 Examine the contract state variables through the script
 
 ```
- # check hardhat.config.js for network names (prodBscSatChain, prodAvaxSatChain, prodMeterSatChain, prodMaticSatChain)
+ # clone the repo
+ nvm use
+ yarn install
+ yarn compile
+
+ # check hardhat.config.js for network names
  yarn hardhat info:ampl:setup \
   --networks "[\"prodEthereumBaseChain\", \"INSERT_NETWORK_NAME_HERE\"]"
 ```
