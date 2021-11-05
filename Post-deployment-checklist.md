@@ -1,16 +1,19 @@
-1. Verify smart contract code on the chain's etherscan explorer. Check if the contract implementations match the desired versions. Addresses can be found in the `sdk` folder.
+### Verification
 
-Satellite chain:
+Verify smart contract code on the chain's etherscan explorer. Check if the contract implementations match the desired versions. Addresses can be found in the `sdk` folder.
+
+**Satellite chain:**
 * XCAmple 
 * XCAmpleController
 * ProxyAdmin
 * Gateway contracts
 
-Base chain:
+**Base chain:**
 * Token vault
 * Gateway contracts
 
-2. Examine the contract state variables through the script
+### State examiniation
+Examine the contract state variables through the script
 
 ```
  # check hardhat.config.js for network names
@@ -18,7 +21,7 @@ Base chain:
   --networks "[\"prodEthereumBaseChain\", \"INSERT_NETWORK_NAME_HERE\"]"
 ```
 
-3. Configuration checklist
+### Checklist
 
 - [ ] Verify the "owner" of the `ProxyAdmin`, `XCAmpleController`, `XCAmple` points to the Bridge DAO.
 - [ ] Verify the whitelisted gateways on `XCAmpleController` point to the appropriate gateway contracts (and no in correct addresses are whitelisted)
