@@ -7,6 +7,7 @@
 2. Examine the contract state variables through the script
 
 ```
+ # check hardhat.config.js for network names
  yarn hardhat info:ampl:setup \
   --networks "[\"prodEthereumBaseChain\", \"INSERT_NETWORK_NAME_HERE\"]"
 ```
