@@ -12,7 +12,7 @@ Verify smart contract code on the chain's etherscan explorer. Check if the contr
 * Token vault
 * Gateway contracts
 
-### State examiniation
+### State examination
 Examine the contract state variables through the script
 
 ```
@@ -25,6 +25,8 @@ Examine the contract state variables through the script
 
 - [ ] Verify the "owner" of the `ProxyAdmin`, `XCAmpleController`, `XCAmple` points to the Bridge DAO.
 - [ ] Verify the whitelisted gateways on `XCAmpleController` point to the appropriate gateway contracts (and no in correct addresses are whitelisted)
-- [ ] Verify the whitelisted gateways on `TokenVault` on the base chain point to the appropriate gateway contracts (and no in correct addresses are whitelisted)
+- [ ] Verify the gateway contracts on the satellite chain point to the correct `XCAmpleController` and `XCAmple` addresses.
 - [ ] Examine the `RebaseRelayer` transactions to check if the liquidity pools have been `synced`
+- [ ] Verify the whitelisted gateways on `TokenVault` on the base chain point to the appropriate gateway contracts (and no in correct addresses are whitelisted)
+- [ ] Verify the gateway contracts on the base chain point to the correct Monetary policy and AMPL ERC-20 addresses.
 
