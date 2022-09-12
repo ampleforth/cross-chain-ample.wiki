@@ -18,6 +18,10 @@ yarn hardhat --network dev2GoerliBaseChain deploy:token_vault \
   --bridge "matic" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE 
 
+yarn hardhat --network dev2GoerliBaseChain deploy:token_vault \
+  --bridge "chainBridge" \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE 
+
 # deploy on mumbai testnet
 yarn hardhat \
   --network dev2MumbaiSatChain \
@@ -27,6 +31,14 @@ yarn hardhat \
   --token-symbol "AMPL" \
   --base-chain-network dev2GoerliBaseChain
 
+# deploy on meter testnet
+yarn hardhat \
+  --network dev2MeterTestnetSatChain \
+  deploy:ampleforth_xc \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --token-name "Ampleforth secured by Matic" \
+  --token-symbol "AMPL" \
+  --base-chain-network dev2GoerliBaseChain
 ```
 
 3) Deploy gateway contracts
@@ -40,11 +52,11 @@ yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
 
-yarn hardhat --network dev1BscTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xcCeA086cbb7DA6bA5eb004fAd435F9b7712bA80e" \
-  --generic-handler-address "0xb264Cf6be02f17BF638Cd59F63C68Ec3036b32b5"
+yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xCf6ba7Eb4962e559f45CF61be1a1dB72872e3306" \
+  --generic-handler-address "0xCD9211E3057313da2682F63d3410Bf231B38d769"
 
-yarn hardhat --network dev1BscTestnetSatChain deploy:chain_bridge_satellite_chain \
+yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
 
@@ -74,6 +86,11 @@ yarn hardhat --network dev2GoerliBaseChain deploy:rebase_reporter:prep_tx \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --bridge "matic" \
   --satellite-chain-networks "[\"dev2MumbaiSatChain\" ]"
+
+yarn hardhat --network dev2GoerliBaseChain deploy:rebase_reporter:prep_tx \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --bridge "chainBridge" \
+  --satellite-chain-networks "[\"dev2MeterTestnetSatChain\" ]"
 ```
 
 
