@@ -84,13 +84,8 @@ yarn hardhat --network dev2GoerliBaseChain deploy:rebase_reporter \
 
 yarn hardhat --network dev2GoerliBaseChain deploy:rebase_reporter:prep_tx \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --bridge "matic" \
-  --satellite-chain-networks "[\"dev2MumbaiSatChain\" ]"
-
-yarn hardhat --network dev2GoerliBaseChain deploy:rebase_reporter:prep_tx \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --bridge "chainBridge" \
-  --satellite-chain-networks "[\"dev2MeterTestnetSatChain\" ]"
+  --bridges "[\"matic\", \"chainBridge\"]" \
+  --satellite-chain-networks "[\"dev2MumbaiSatChain\",\"dev2MeterTestnetSatChain\" ]"
 ```
 
 
