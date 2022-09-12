@@ -32,6 +32,22 @@ yarn hardhat \
 3) Deploy gateway contracts
 
 ```
+yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xBd2949F67DcdC549c6Ebe98696449Fa79D988A9F" \
+  --generic-handler-address "0xa023E6f6B4862EA38cbe45e377abD908abAb2f82"
+
+yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_base_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
+
+yarn hardhat --network dev1BscTestnetSatChain deploy:chain_bridge_use_deployed \
+  --bridge-address "0xcCeA086cbb7DA6bA5eb004fAd435F9b7712bA80e" \
+  --generic-handler-address "0xb264Cf6be02f17BF638Cd59F63C68Ec3036b32b5"
+
+yarn hardhat --network dev1BscTestnetSatChain deploy:chain_bridge_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --use-deployed true
+
 yarn hardhat --network dev2GoerliBaseChain deploy:matic_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --checkpoint-manager "0x2890bA17EfE978480615e330ecB65333b880928e" \
