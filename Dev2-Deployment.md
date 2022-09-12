@@ -44,6 +44,20 @@ yarn hardhat \
 3) Deploy gateway contracts
 
 ```
+yarn hardhat --network dev2GoerliBaseChain deploy:matic_base_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --checkpoint-manager "0x2890bA17EfE978480615e330ecB65333b880928e" \
+  --fx-root "0x3d1d3E34f7fB6D26245E6640E1c50710eFFf15bA"
+
+yarn hardhat --network dev2MumbaiSatChain deploy:matic_satellite_chain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --fx-child "0xCf73231F28B7331BBe3124B907840A94851f9f11"
+
+yarn hardhat deploy:matic_connection \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --base-chain-network "dev2GoerliBaseChain" \
+  --sat-chain-network "dev2MumbaiSatChain"
+
 yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_use_deployed \
   --bridge-address "0xBd2949F67DcdC549c6Ebe98696449Fa79D988A9F" \
   --generic-handler-address "0xa023E6f6B4862EA38cbe45e377abD908abAb2f82"
@@ -59,20 +73,6 @@ yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_use_deployed
 yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
-
-yarn hardhat --network dev2GoerliBaseChain deploy:matic_base_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --checkpoint-manager "0x2890bA17EfE978480615e330ecB65333b880928e" \
-  --fx-root "0x3d1d3E34f7fB6D26245E6640E1c50710eFFf15bA"
-
-yarn hardhat --network dev2MumbaiSatChain deploy:matic_satellite_chain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --fx-child "0xCf73231F28B7331BBe3124B907840A94851f9f11"
-
-yarn hardhat deploy:matic_connection \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --base-chain-network "dev2GoerliBaseChain" \
-  --sat-chain-network "dev2MumbaiSatChain"
 ```
 
 
@@ -106,7 +106,6 @@ yarn hardhat info:ampl \
 yarn hardhat info:ampl:balance \
   --networks "[\"dev2GoerliBaseChain\", \"dev2MumbaiSatChain\" ]" \
   --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
-
 ```
 
 
