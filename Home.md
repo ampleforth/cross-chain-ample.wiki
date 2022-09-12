@@ -9,8 +9,8 @@
 
 ### Testnet
 * [Chain bridge Local geth](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Chainbridge---local-geth-deployment)
-* [Dev 1](https://github.com/ampleforth/cross-chain-ample/wiki/AMPL-Meter-Passport-dev-deployment)
-* [Dev 2](https://github.com/ampleforth/cross-chain-ample/wiki/Matic-dev-deployment)
+* [Dev 1](https://github.com/ampleforth/cross-chain-ample/wiki/Dev1-deployment)
+* [Dev 2](https://github.com/ampleforth/cross-chain-ample/wiki/Dev2-deployment)
 * [Arbitrum dev](https://github.com/ampleforth/cross-chain-ample/wiki/Arbitrum-dev)
 
 ### Mainnet
