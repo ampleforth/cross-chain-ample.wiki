@@ -125,7 +125,7 @@ yarn hardhat --network dev2GoerliBaseChain chain_bridge:report_rebase \
 
 # wait for relayer to report rebase execute rebase on satellite chains
 yarn hardhat rebase:satellite_chain \
-  --networks "[\"dev2MumbaiSatChain\"]" \
+  --networks "[\"dev2MumbaiSatChain\", \"dev2MeterTestnetSatChain\"]" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 
@@ -135,11 +135,24 @@ yarn hardhat --network dev2GoerliBaseChain matic:xc_transfer \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 100
 
+yarn hardhat --network dev2GoerliBaseChain chain_bridge:xc_transfer \
+  --target-chain-network dev2MeterTestnetSatChain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 100
+
 # cross-chain transfer from satellite to base
 yarn hardhat --network dev2MumbaiSatChain matic:xc_transfer \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 50
+
+yarn hardhat --network dev2MeterTestnetSatChain chain_bridge:xc_transfer \
+  --target-chain-network dev2GoerliBaseChain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 50
+
 
 yarn hardhat matic:xc_transfer:commit \
  --keyfile $KEYFILE --passphrase $PASSPHRASE \
