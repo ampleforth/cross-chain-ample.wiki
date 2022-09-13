@@ -101,6 +101,10 @@ yarn hardhat info:ampl \
   --networks "[\"dev2GoerliBaseChain\", \"dev2MeterTestnetSatChain\"]" \
   --bridge "chainBridge"
 
+# prints bridge info
+yarn hardhat info:chain_bridge \
+  --networks "[\"dev2GoerliBaseChain\", \"dev2MeterTestnetSatChain\", ]"
+
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
   --networks "[\"dev2GoerliBaseChain\", \"dev2MumbaiSatChain\", \"dev2MeterTestnetSatChain\" ]" \
