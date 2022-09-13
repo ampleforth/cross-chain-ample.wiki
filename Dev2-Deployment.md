@@ -97,9 +97,13 @@ yarn hardhat info:ampl \
   --networks "[\"dev2GoerliBaseChain\", \"dev2MumbaiSatChain\"]" \
   --bridge "matic"
 
+yarn hardhat info:ampl \
+  --networks "[\"dev2GoerliBaseChain\", \"dev2MeterTestnetSatChain\"]" \
+  --bridge "chainBridge"
+
 # prints ampl balances across chains
 yarn hardhat info:ampl:balance \
-  --networks "[\"dev2GoerliBaseChain\", \"dev2MumbaiSatChain\" ]" \
+  --networks "[\"dev2GoerliBaseChain\", \"dev2MumbaiSatChain\", \"dev2MeterTestnetSatChain\" ]" \
   --wallet "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585"
 ```
 
@@ -112,7 +116,11 @@ yarn hardhat --network dev2GoerliBaseChain testnet:rebase:base_chain \
   --rebase-perc 10
 
 # report rebase from base-chain to satellite-chains
-yarn hardhat --network dev2GoerliBaseChain matic:report_rebase:base_chain \
+yarn hardhat --network dev2GoerliBaseChain matic:report_rebase \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE
+
+yarn hardhat --network dev2GoerliBaseChain chain_bridge:report_rebase \
+  --satellite-chain-network "dev2MeterTestnetSatChain" \
   --keyfile $KEYFILE --passphrase $PASSPHRASE
 
 # wait for relayer to report rebase execute rebase on satellite chains
