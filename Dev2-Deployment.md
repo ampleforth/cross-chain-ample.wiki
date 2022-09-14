@@ -151,16 +151,15 @@ yarn hardhat --network dev2MumbaiSatChain matic:xc_transfer \
   --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
   --amount 50
 
-yarn hardhat --network dev2MeterTestnetSatChain chain_bridge:xc_transfer \
-  --target-chain-network dev2GoerliBaseChain \
-  --keyfile $KEYFILE --passphrase $PASSPHRASE \
-  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
-  --amount 50
-
-
 yarn hardhat matic:xc_transfer:commit \
  --keyfile $KEYFILE --passphrase $PASSPHRASE \
  --base-chain-network "dev2GoerliBaseChain" \
  --sat-chain-network "dev2MumbaiSatChain" \
  --tx-hash "PASTE_FROM_PREV"
+
+yarn hardhat --network dev2MeterTestnetSatChain chain_bridge:xc_transfer \
+  --target-chain-network dev2GoerliBaseChain \
+  --keyfile $KEYFILE --passphrase $PASSPHRASE \
+  --recipient-address "0x3b2b9EfdaE5291F3Bb9C7e6508C7e67534511585" \
+  --amount 50
 ```
