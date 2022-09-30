@@ -59,16 +59,16 @@ yarn hardhat deploy:matic_connection \
   --sat-chain-network "dev2MumbaiSatChain"
 
 yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xBd2949F67DcdC549c6Ebe98696449Fa79D988A9F" \
-  --generic-handler-address "0xa023E6f6B4862EA38cbe45e377abD908abAb2f82"
+  --bridge-address "0x2Ff19376B6F27A03B621b5c018f852BFAa416835" \
+  --generic-handler-address "0xEe373E583e313B0bd9d7dc6DEc694dc074212e86"
 
 yarn hardhat --network dev2GoerliBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
   --use-deployed true
 
 yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xCf6ba7Eb4962e559f45CF61be1a1dB72872e3306" \
-  --generic-handler-address "0xCD9211E3057313da2682F63d3410Bf231B38d769"
+  --bridge-address "0xcE785E92bc448de7c58D3f7D74F2BDcEd9Cc7c49" \
+  --generic-handler-address "0x64BBA8492a0CfaB65a954860Cf1D99b28eD2D418"
 
 yarn hardhat --network dev2MeterTestnetSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
