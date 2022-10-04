@@ -47,8 +47,8 @@ yarn hardhat \
 ```
 export ETHERSCAN_API_KEY=ETH_API_KEY
 yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xbD515E41DF155112Cc883f8981CB763a286261be" \
-  --generic-handler-address "0x517828d2549cEC09386f89a67E92825E26740240"
+  --bridge-address "0xa7E2cE557980618253D9dafdEDb27ecCe2F82167" \
+  --generic-handler-address "0x5945432d6c0A4b30c1178888F776a4d430d5BC94"
 
 yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_base_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
@@ -57,8 +57,8 @@ yarn hardhat --network prodEthereumBaseChain deploy:chain_bridge_base_chain \
 #deploy on bsc
 export ETHERSCAN_API_KEY=BSC_API_KEY
 yarn hardhat --network prodBscSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x223fafbc2cA53A75CcfF5B2369128d3d1a828F36" \
-  --generic-handler-address "0x83Fc24eB56121FA2A05e0b5170E7310738425839"
+  --bridge-address "0x8209815136b35F21B8C0f5AA2E2f915a73530dF9" \
+  --generic-handler-address "0x431a7Bb43b6242225Ceb97Bde140219b4d043116"
 
 yarn hardhat --network prodBscSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
@@ -66,8 +66,8 @@ yarn hardhat --network prodBscSatChain deploy:chain_bridge_satellite_chain \
 
 # deploy on avax-c-chain, verify manually
 yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0xF41e7FC4eC990298d36f667B93951c9dba65224e" \
-  --generic-handler-address "0x123455360bE78C9289B38bcb4DbA427D9a6cD440"
+  --bridge-address "0xB447acD21831F6615e208c9EEa7E6049dB3391Cd" \
+  --generic-handler-address "0x0B9709FE3aa76068f07d054fd4417445D5c7DA9A"
 
 yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
@@ -75,8 +75,8 @@ yarn hardhat --network prodAvaxSatChain deploy:chain_bridge_satellite_chain \
 
 # deploy on meter, verify manually
 yarn hardhat --network prodMeterSatChain deploy:chain_bridge_use_deployed \
-  --bridge-address "0x3f396Af107049232Bc2804C171ecad65DBCC0323" \
-  --generic-handler-address "0x89CA53Bf11d24D32A7aC3aDb7750868360c90590"
+  --bridge-address "0x23894d2937A2a4A479f0407909DA5B028049568E" \
+  --generic-handler-address "0x701627e8638c452732eceCC7d0238746654fb365"
 
 yarn hardhat --network prodMeterSatChain deploy:chain_bridge_satellite_chain \
   --keyfile $KEYFILE --passphrase $PASSPHRASE \
