@@ -96,6 +96,11 @@ yarn hardhat info:ampl:balance \
   --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]" \
   --wallet "0x5A617f363674489339226E8A448307763a43108F"
 
+# prints the configuration
+yarn hardhat info:ampl:setup \
+  --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]" \
+  --wallet "0x5A617f363674489339226E8A448307763a43108F"
+
 # prints bridge state
 yarn hardhat info:chain_bridge \
   --networks "[\"prodEthereumBaseChain\", \"prodBscSatChain\", \"prodAvaxSatChain\", \"prodMeterSatChain\"]"
